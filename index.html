@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Padepokan Piksel · Silat di Depan Kamera</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👊%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-state="loading">
+  <video id="cam" playsinline muted></video>
+  <canvas id="stage"></canvas>
+  <div class="vignette"></div>
+
+  <!-- HUD -->
+  <header class="hud">
+    <div class="hearts" id="hearts"></div>
+    <div class="timer" id="timer">60</div>
+    <div class="score"><span id="score">0</span><small id="combo"></small></div>
+  </header>
+  <div class="charge"><span>PAMUNGKAS</span><div class="bar"><i id="chargeBar"></i></div></div>
+  <button class="menu-btn" id="btnMenu" type="button" title="Kembali ke menu utama (Esc)">← Menu utama</button>
+  <figure class="sensor-mini">
+    <canvas id="sensorPlay" width="320" height="180"></canvas>
+    <figcaption id="sensorPlayInfo">33 titik</figcaption>
+  </figure>
+
+  <!-- layar awal -->
+  <section class="overlay" id="idle">
+    <div class="intro">
+      <p class="eyebrow">Silat × Sains Data · instalasi kamera</p>
+      <h1>PADEPOKAN<br><span>PIKSEL</span></h1>
+      <p class="lead">Kamera mengubah tubuhmu menjadi <b>33 titik data</b>. Sudut dan jarak antartitik itu dibaca sebagai <b>jurus silat</b>. Kalahkan musuh yang datang dari samping dan dari atas!</p>
+      <div class="start">
+        <div class="ring" id="startRing"></div>
+        <div>
+          <b>Angkat kedua tangan ke atas kepala</b>
+          <span>untuk mulai · berdiri ±1,5–2 m, sampai penanda jarak di panel kamera hijau</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="card sensor">
+        <h3>Kamera · 33 titik tubuh</h3>
+        <canvas id="sensorIdle" width="320" height="180"></canvas>
+        <p class="mono" id="sensorInfo">menyiapkan kamera…</p>
+      </div>
+      <div class="card board">
+        <h3>Rekor hari ini</h3>
+        <ol id="boardIdle"></ol>
+      </div>
+    </aside>
+
+    <div class="moves" id="moves"></div>
+  </section>
+
+  <!-- hitung mundur -->
+  <div class="count" id="count"></div>
+
+  <!-- layar skor + laporan data -->
+  <section class="overlay" id="over">
+    <div class="result">
+      <p class="eyebrow" id="overReason">Waktu habis</p>
+      <div class="big" id="overScore">0</div>
+      <p class="stats" id="overStats"></p>
+      <p class="badge" id="overBadge"></p>
+      <form id="nameForm" autocomplete="off">
+        <input id="nameInput" maxlength="14" placeholder="Tulis nama pendekar" aria-label="Nama untuk papan skor" spellcheck="false">
+        <button type="submit">Simpan</button>
+      </form>
+      <p class="again">Angkat kedua tangan untuk main lagi</p>
+    </div>
+    <aside class="side">
+      <div class="card report">
+        <h3>Laporan data rondemu</h3>
+        <div class="kpis">
+          <div><b id="rPoints">0</b><span id="rPointsLbl">titik data dibaca</span></div>
+          <div><b id="rAcc">—</b><span>akurasi jurus</span></div>
+          <div><b id="rReact">—</b><span>rata-rata reaksi</span></div>
+        </div>
+        <div class="bars" id="rBars"></div>
+        <svg class="hist" id="rHist" viewBox="0 0 240 78" aria-label="Sebaran skor hari ini"></svg>
+        <p class="rank" id="rRank"></p>
+      </div>
+      <div class="card board">
+        <h3>Rekor hari ini</h3>
+        <ol id="boardOver"></ol>
+      </div>
+    </aside>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p id="loadingText">Menyiapkan kamera dan model pose…</p>
+  </div>
+
+  <pre class="debug" id="debug" hidden></pre>
+  <p class="keys">Keyboard: ← → pukul · ↓ tangkis · ↑ pamungkas · Enter mulai · D debug · F layar penuh · M suara</p>
+
+  <script src="js/config.js"></script>
+  <script src="js/moves.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/room.js"></script>
+  <script src="js/cards.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

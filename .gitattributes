@@ -1,0 +1,8 @@
+# akhir baris tetap benar di Windows (bat/ps1) dan macOS/Linux (sh)
+* text=auto
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+*.sh   text eol=lf
+# berkas biner: jangan diubah git
+*.task binary
+*.wasm binary
